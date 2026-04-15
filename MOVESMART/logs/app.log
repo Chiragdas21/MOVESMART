@@ -1,0 +1,17 @@
+2026-04-15 12:11:54,480 | INFO | mobility_app | Application startup complete. Database and routing validation passed.
+2026-04-15 12:12:04,228 | INFO | mobility_app | Route computed | origin=Airport | destination=City Mall | mode=balanced | travel_time=afternoon | user_type=solo_traveler | eta=31 | cache_hit=False
+2026-04-15 12:12:32,194 | INFO | mobility_app | Route computed | origin=Airport | destination=Metro Station | mode=fastest | travel_time=evening_rush | user_type=student | eta=47 | cache_hit=False
+2026-04-15 12:13:23,861 | INFO | mobility_app | Application shutdown complete.
+2026-04-15 12:22:53,917 | INFO | mobility_app | Application startup complete. Database and routing validation passed.
+2026-04-15 12:23:09,866 | INFO | mobility_app | Route computed | origin=Airport | destination=City Mall | mode=balanced | travel_time=afternoon | user_type=solo_traveler | eta=31 | cache_hit=False
+2026-04-15 12:24:16,393 | INFO | mobility_app | Application shutdown complete.
+2026-04-15 12:42:18,332 | INFO | movesmart_app | Application startup complete. Database and routing validation passed.
+2026-04-15 12:44:29,810 | INFO | movesmart_app | Application shutdown complete.
+2026-04-15 12:44:49,013 | INFO | movesmart_app | Application startup complete. Database and routing validation passed.
+2026-04-15 12:45:50,143 | INFO | movesmart_app | Route computed | origin=Metro Station | destination=Airport | mode=balanced | travel_time=afternoon | user_type=solo_traveler | eta=36 | cache_hit=False
+2026-04-15 12:54:40,151 | INFO | movesmart_app | Application shutdown complete.
+2026-04-15 12:55:06,298 | INFO | movesmart_app | Application startup complete. Database and routing validation passed.
+2026-04-15 12:55:17,520 | INFO | movesmart_app | Route computed | origin=Metro Station | destination=Airport | mode=balanced | travel_time=afternoon | user_type=solo_traveler | eta=36 | cache_hit=False
+2026-04-15 12:57:03,686 | INFO | movesmart_app | Application shutdown complete.
+2026-04-15 13:02:53,339 | INFO | movesmart_app | Application startup complete. Database and routing validation passed.
+2026-04-15 13:03:03,165 | INFO | movesmart_app | Application shutdown complete.

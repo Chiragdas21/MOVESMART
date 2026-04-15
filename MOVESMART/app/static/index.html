@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MOVESMART</title>
+    <link rel="stylesheet" href="/static/css/styles.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+</head>
+
+<body>
+    <div class="app-shell">
+        <aside class="sidebar glass">
+            <div class="brand-block">
+                <div class="eyebrow">AI-Powered Urban Mobility</div>
+                <h1>MOVESMART</h1>
+                <p class="subtext">
+                    Personalized route intelligence with geographic map view, traffic-aware routing,
+                    safety-aware decisions, and offline fallback.
+                </p>
+            </div>
+
+            <div class="status-row">
+                <div class="pill" id="healthStatus">Checking service...</div>
+                <div class="pill" id="networkStatus">Checking network...</div>
+            </div>
+
+            <div class="control-group">
+                <label for="origin">Origin</label>
+                <select id="origin"></select>
+            </div>
+
+            <div class="control-group">
+                <label for="destination">Destination</label>
+                <select id="destination"></select>
+            </div>
+
+            <div class="control-group">
+                <label for="mode">Commute Goal</label>
+                <select id="mode">
+                    <option value="balanced">Balanced</option>
+                    <option value="fastest">Fastest</option>
+                    <option value="safest">Safest</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="travelTime">Travel Time</label>
+                <select id="travelTime">
+                    <option value="morning_peak">Morning Peak</option>
+                    <option value="afternoon" selected>Afternoon</option>
+                    <option value="evening_rush">Evening Rush</option>
+                    <option value="night">Night</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="userType">User Type</label>
+                <select id="userType">
+                    <option value="student">Student</option>
+                    <option value="office_commuter">Office Commuter</option>
+                    <option value="solo_traveler" selected>Solo Traveler</option>
+                </select>
+            </div>
+
+            <button id="routeBtn">Analyze Route</button>
+
+            <div class="message error hidden" id="errorBox"></div>
+
+            <div class="metric-grid">
+                <div class="metric-card">
+                    <span>ETA</span>
+                    <strong id="etaValue">-</strong>
+                </div>
+                <div class="metric-card">
+                    <span>Distance</span>
+                    <strong id="distanceValue">-</strong>
+                </div>
+                <div class="metric-card">
+                    <span>Score</span>
+                    <strong id="scoreValue">-</strong>
+                </div>
+                <div class="metric-card">
+                    <span>Mode</span>
+                    <strong id="modeValue">-</strong>
+                </div>
+            </div>
+
+            <div class="panel-block">
+                <h3>Why this route?</h3>
+                <ul id="explanationList" class="explanation-list"></ul>
+            </div>
+
+            <div class="panel-block">
+                <h3>Route Comparison</h3>
+                <div id="comparisonCards" class="comparison-grid"></div>
+            </div>
+
+            <div class="panel-block">
+                <h3>Alerts</h3>
+                <div id="alertsList" class="alerts-list"></div>
+            </div>
+        </aside>
+
+        <main class="main-panel">
+            <section class="glass top-map-panel">
+                <div class="map-toolbar">
+                    <div class="toolbar-left">
+                        <div class="map-title">Route Map</div>
+                        <div class="map-subtitle" id="pathReadout">No route selected</div>
+                    </div>
+                    <div class="toolbar-right">
+                        <div class="pill" id="cacheIndicator">Fresh computation</div>
+                        <div class="pill" id="mapModeBadge">Map mode: online</div>
+                    </div>
+                </div>
+
+                <div class="map-stack">
+                    <div id="leafletMap"></div>
+                    <div id="offlineMap" class="hidden">
+                        <svg id="offlineMapSvg" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid meet"></svg>
+                    </div>
+                </div>
+            </section>
+
+            <section class="glass bottom-panel">
+                <div class="bottom-grid">
+                    <div class="bottom-card">
+                        <h3>Path</h3>
+                        <div id="pathChips" class="path-chips"></div>
+                    </div>
+
+                    <div class="bottom-card full-width">
+                        <h3>Segment Breakdown</h3>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>From</th>
+                                        <th>To</th>
+                                        <th>Distance (km)</th>
+                                        <th>Congestion</th>
+                                        <th>Safety</th>
+                                        <th>Score</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="segmentsTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script src="/static/js/app.js"></script>
+</body>
+
+</html>
