@@ -1,0 +1,4 @@
+2026-04-15 12:11:54,480 | INFO | mobility_app | Application startup complete. Database and routing validation passed.
+2026-04-15 12:12:04,228 | INFO | mobility_app | Route computed | origin=Airport | destination=City Mall | mode=balanced | travel_time=afternoon | user_type=solo_traveler | eta=31 | cache_hit=False
+2026-04-15 12:12:32,194 | INFO | mobility_app | Route computed | origin=Airport | destination=Metro Station | mode=fastest | travel_time=evening_rush | user_type=student | eta=47 | cache_hit=False
+2026-04-15 12:13:23,861 | INFO | mobility_app | Application shutdown complete.
